@@ -1,6 +1,6 @@
 Name: libgpg-error
 Version: 1.42
-Release: 4%{?dist}
+Release: 5%{?dist}
 Summary: Library for error values used by GnuPG components
 URL: https://www.gnupg.org/related_software/libgpg-error/
 License: LGPLv2+
@@ -8,7 +8,10 @@ License: LGPLv2+
 Source0: https://www.gnupg.org/ftp/gcrypt/libgpg-error/%{name}-%{version}.tar.bz2
 Source1: https://www.gnupg.org/ftp/gcrypt/libgpg-error/%{name}-%{version}.tar.bz2.sig
 Patch1: libgpg-error-1.29-multilib.patch
+# https://dev.gnupg.org/T5381
 Patch2: libgpg-error-1.42-coverity.patch
+# https://dev.gnupg.org/T5720
+Patch3: libgpg-error-1.42-inet_pton.patch
 
 BuildRequires: gcc
 BuildRequires: gawk, gettext, autoconf, automake, gettext-devel, libtool
@@ -36,6 +39,7 @@ contains files necessary to develop applications using libgpg-error.
 %setup -q
 %patch1 -p1 -b .multilib
 %patch2 -p1 -b .coverity
+%patch3 -p1 -b .inet_pton
 
 autoreconf -f
 
@@ -84,6 +88,9 @@ make check
 %{_mandir}/man1/gpgrt-config.*
 
 %changelog
+* Mon Dec 06 2021 Jakub Jelen <jjelen@redhat.com> - 1.42-5
+- Avoid using bad function inet_addr
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.42-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
